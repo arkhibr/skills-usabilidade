@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 716" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78909c"/></marker><marker id="seta-laranja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e65100"/></marker></defs>
+<rect width="1600" height="716" fill="#ffffff"/>
+<text x="50" y="60" font-size="30" font-weight="bold" fill="#12302b">Etapas da avaliação e o responsável por cada uma</text>
+<text x="50" y="96" font-size="18" fill="#37474f">Os scripts coletam, medem e validam sem chamar modelo de IA. O Claude interpreta as capturas e confirma a linha no código.</text>
+<rect x="50" y="140" width="274" height="470" rx="14" fill="#ffffff" stroke="#00695c" stroke-width="3"/>
+<rect x="50" y="140" width="274" height="62" rx="14" fill="#e0f2f1" stroke="#00695c" stroke-width="3"/>
+<text x="68" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Coleta</text>
+<rect x="68" y="220" width="215" height="31" rx="15.5" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="175.5" y="239" font-size="15" font-weight="bold" text-anchor="middle" fill="#00695c">Script determinístico</text>
+<text x="68" y="286" font-size="15" font-family="Menlo, monospace" fill="#12302b">node scripts/audit.mjs</text>
+<text x="68" y="322.0" font-size="17" fill="#37474f">Abre cada tela, estado e</text>
+<text x="68" y="346.65" font-size="17" fill="#37474f">perfil no navegador e</text>
+<text x="68" y="371.3" font-size="17" fill="#37474f">grava capturas, retratos</text>
+<text x="68" y="395.95" font-size="17" fill="#37474f">do DOM, mensagens e</text>
+<text x="68" y="420.6" font-size="17" fill="#37474f">estilos medidos.</text>
+<text x="68" y="554" font-size="15" font-weight="bold" fill="#78909c">Grava</text>
+<text x="68" y="586" font-size="15" font-family="Menlo, monospace" fill="#12302b">coleta/audit.json</text>
+<line x1="326" y1="375.0" x2="352" y2="375.0" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<rect x="356" y="140" width="274" height="470" rx="14" fill="#ffffff" stroke="#00695c" stroke-width="3"/>
+<rect x="356" y="140" width="274" height="62" rx="14" fill="#e0f2f1" stroke="#00695c" stroke-width="3"/>
+<text x="374" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Localização</text>
+<rect x="374" y="220" width="215" height="31" rx="15.5" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="481.5" y="239" font-size="15" font-weight="bold" text-anchor="middle" fill="#00695c">Script determinístico</text>
+<text x="374" y="286" font-size="15" font-family="Menlo, monospace" fill="#12302b">node scripts/locate.mjs</text>
+<text x="374" y="322.0" font-size="17" fill="#37474f">Lista arquivos e linhas</text>
+<text x="374" y="346.65" font-size="17" fill="#37474f">candidatos para cada</text>
+<text x="374" y="371.3" font-size="17" fill="#37474f">achado, com o código</text>
+<text x="374" y="395.95" font-size="17" fill="#37474f">clonado em modo somente</text>
+<text x="374" y="420.6" font-size="17" fill="#37474f">leitura.</text>
+<text x="374" y="554" font-size="15" font-weight="bold" fill="#78909c">Grava</text>
+<text x="374" y="586" font-size="15" font-family="Menlo, monospace" fill="#12302b">candidatos.json</text>
+<line x1="632" y1="375.0" x2="658" y2="375.0" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<rect x="662" y="140" width="274" height="470" rx="14" fill="#ffffff" stroke="#e65100" stroke-width="3"/>
+<rect x="662" y="140" width="274" height="62" rx="14" fill="#fff3e0" stroke="#e65100" stroke-width="3"/>
+<text x="680" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Parecer</text>
+<rect x="680" y="220" width="80" height="31" rx="15.5" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="720.0" y="239" font-size="15" font-weight="bold" text-anchor="middle" fill="#e65100">Claude</text>
+<text x="680" y="286" font-size="15" font-family="Menlo, monospace" fill="#12302b">Claude Code</text>
+<text x="680" y="322.0" font-size="17" fill="#37474f">Aplica as dez heurísticas,</text>
+<text x="680" y="346.65" font-size="17" fill="#37474f">cita as diretrizes de</text>
+<text x="680" y="371.3" font-size="17" fill="#37474f">mensagem e pontua cada</text>
+<text x="680" y="395.95" font-size="17" fill="#37474f">mensagem de erro e de</text>
+<text x="680" y="420.6" font-size="17" fill="#37474f">aviso na rubrica.</text>
+<text x="680" y="528" font-size="15" font-weight="bold" fill="#78909c">Grava</text>
+<text x="680" y="560" font-size="15" font-family="Menlo, monospace" fill="#12302b">parecer.json</text>
+<text x="680" y="586" font-size="15" font-family="Menlo, monospace" fill="#12302b">rubrica-mensagens.json</text>
+<line x1="938" y1="375.0" x2="964" y2="375.0" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<rect x="968" y="140" width="274" height="470" rx="14" fill="#ffffff" stroke="#e65100" stroke-width="3"/>
+<rect x="968" y="140" width="274" height="86" rx="14" fill="#fff3e0" stroke="#e65100" stroke-width="3"/>
+<text x="986" y="174.12" font-size="24" font-weight="bold" fill="#12302b">Confirmação no</text>
+<text x="986" y="208.92000000000002" font-size="24" font-weight="bold" fill="#12302b">código</text>
+<rect x="986" y="244" width="80" height="31" rx="15.5" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="1026.0" y="263" font-size="15" font-weight="bold" text-anchor="middle" fill="#e65100">Claude</text>
+<text x="986" y="310" font-size="15" font-family="Menlo, monospace" fill="#12302b">Claude Code</text>
+<text x="986" y="346.0" font-size="17" fill="#37474f">Lê o arquivo candidato e</text>
+<text x="986" y="370.65" font-size="17" fill="#37474f">registra apenas a linha</text>
+<text x="986" y="395.3" font-size="17" fill="#37474f">que confirmou na leitura.</text>
+<text x="986" y="554" font-size="15" font-weight="bold" fill="#78909c">Grava</text>
+<text x="986" y="586" font-size="15" font-family="Menlo, monospace" fill="#12302b">localizacoes.json</text>
+<line x1="1244" y1="375.0" x2="1270" y2="375.0" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<rect x="1274" y="140" width="274" height="470" rx="14" fill="#ffffff" stroke="#00695c" stroke-width="3"/>
+<rect x="1274" y="140" width="274" height="62" rx="14" fill="#e0f2f1" stroke="#00695c" stroke-width="3"/>
+<text x="1292" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Finalização</text>
+<rect x="1292" y="220" width="215" height="31" rx="15.5" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="1399.5" y="239" font-size="15" font-weight="bold" text-anchor="middle" fill="#00695c">Script determinístico</text>
+<text x="1292" y="286" font-size="15" font-family="Menlo, monospace" fill="#12302b">node scripts/finalize.mjs</text>
+<text x="1292" y="322.0" font-size="17" fill="#37474f">Recusa o achado com elo</text>
+<text x="1292" y="346.65" font-size="17" fill="#37474f">vazio, classifica a</text>
+<text x="1292" y="371.3" font-size="17" fill="#37474f">evidência e distribui as</text>
+<text x="1292" y="395.95" font-size="17" fill="#37474f">quatro filas.</text>
+<text x="1292" y="476" font-size="15" font-weight="bold" fill="#78909c">Grava</text>
+<text x="1292" y="508" font-size="15" font-family="Menlo, monospace" fill="#12302b">report.html</text>
+<text x="1292" y="534" font-size="15" font-family="Menlo, monospace" fill="#12302b">audit.json</text>
+<text x="1292" y="560" font-size="15" font-family="Menlo, monospace" fill="#12302b">findings.csv</text>
+<text x="1292" y="586" font-size="15" font-family="Menlo, monospace" fill="#12302b">teste-com-usuarios.md</text>
+<rect x="50" y="636" width="1500" height="58" rx="14" fill="#f5f7f8" stroke="#cfd8dc" stroke-width="2"/>
+<text x="74" y="668.0" font-size="17" fill="#37474f">A mesma esteira roda na conversa com o Claude Code, no app local pelo botão Executar ou passo a passo no terminal, com os comandos de references/fluxo.md.</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 740" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78909c"/></marker><marker id="seta-laranja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e65100"/></marker></defs>
+<rect width="1600" height="740" fill="#ffffff"/>
+<text x="50" y="60" font-size="30" font-weight="bold" fill="#12302b">Atribuição de cada achado a uma fila de esforço</text>
+<text x="50" y="96" font-size="18" fill="#37474f">A finalização faz as perguntas nesta ordem e atribui a primeira fila cuja condição o achado satisfaz.</text>
+<rect x="50" y="160" width="150" height="150" rx="14" fill="#ffffff" stroke="#455a64" stroke-width="3"/>
+<rect x="50" y="160" width="150" height="62" rx="14" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+<text x="68" y="199.4" font-size="24" font-weight="bold" fill="#12302b">Achado</text>
+<text x="68" y="258.0" font-size="15" fill="#37474f">do parecer ou</text>
+<text x="68" y="279.75" font-size="15" fill="#37474f">da coleta</text>
+<rect x="250" y="160" width="300" height="150" rx="14" fill="#ffffff" stroke="#455a64" stroke-width="3"/>
+<text x="272" y="204.0" font-size="20" font-weight="bold" fill="#12302b">É hipótese do</text>
+<text x="272" y="233.0" font-size="20" font-weight="bold" fill="#12302b">avaliador, sem</text>
+<text x="272" y="262.0" font-size="20" font-weight="bold" fill="#12302b">medição?</text>
+<rect x="610" y="160" width="300" height="150" rx="14" fill="#ffffff" stroke="#455a64" stroke-width="3"/>
+<text x="632" y="204.0" font-size="20" font-weight="bold" fill="#12302b">Tem arquivo e linha</text>
+<text x="632" y="233.0" font-size="20" font-weight="bold" fill="#12302b">confirmados no código?</text>
+<rect x="970" y="160" width="300" height="150" rx="14" fill="#ffffff" stroke="#455a64" stroke-width="3"/>
+<text x="992" y="204.0" font-size="20" font-weight="bold" fill="#12302b">Confirmado, de</text>
+<text x="992" y="233.0" font-size="20" font-weight="bold" fill="#12302b">complexidade baixa e</text>
+<text x="992" y="262.0" font-size="20" font-weight="bold" fill="#12302b">só CSS, atributo HTML</text>
+<text x="992" y="291.0" font-size="20" font-weight="bold" fill="#12302b">ou conteúdo?</text>
+<line x1="202" y1="235" x2="246" y2="235" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<line x1="552" y1="235" x2="606" y2="235" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<text x="560" y="222" font-size="15" font-weight="bold" fill="#78909c">não</text>
+<line x1="912" y1="235" x2="966" y2="235" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<text x="920" y="222" font-size="15" font-weight="bold" fill="#78909c">sim</text>
+<path d="M 1272 235 L 1425 235 L 1425 406" fill="none" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<text x="1284" y="222" font-size="15" font-weight="bold" fill="#78909c">não</text>
+<rect x="250" y="410" width="300" height="240" rx="14" fill="#ffffff" stroke="#e65100" stroke-width="3"/>
+<rect x="250" y="410" width="300" height="62" rx="14" fill="#fff3e0" stroke="#e65100" stroke-width="3"/>
+<text x="268" y="448.7" font-size="22" font-weight="bold" fill="#12302b">Hipóteses para testar</text>
+<text x="268" y="506.0" font-size="16" fill="#37474f">Previsão do avaliador. Vira</text>
+<text x="268" y="529.2" font-size="16" fill="#37474f">entrada do teste com pessoas</text>
+<text x="268" y="552.4" font-size="16" fill="#37474f">usuárias.</text>
+<text x="268" y="589.6" font-size="15" font-family="Menlo, monospace" fill="#12302b">teste-com-usuarios.md</text>
+<line x1="400.0" y1="312" x2="400.0" y2="406" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<text x="412.0" y="366" font-size="15" font-weight="bold" fill="#78909c">sim</text>
+<rect x="610" y="410" width="300" height="240" rx="14" fill="#ffffff" stroke="#455a64" stroke-width="3"/>
+<rect x="610" y="410" width="300" height="62" rx="14" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+<text x="628" y="448.7" font-size="22" font-weight="bold" fill="#12302b">Sem origem no código</text>
+<text x="628" y="506.0" font-size="16" fill="#37474f">Problema confirmado ou para</text>
+<text x="628" y="529.2" font-size="16" fill="#37474f">revisão que ainda não tem</text>
+<text x="628" y="552.4" font-size="16" fill="#37474f">arquivo e linha.</text>
+<line x1="760.0" y1="312" x2="760.0" y2="406" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<text x="772.0" y="366" font-size="15" font-weight="bold" fill="#78909c">não</text>
+<rect x="970" y="410" width="300" height="240" rx="14" fill="#ffffff" stroke="#00695c" stroke-width="3"/>
+<rect x="970" y="410" width="300" height="62" rx="14" fill="#e0f2f1" stroke="#00695c" stroke-width="3"/>
+<text x="988" y="448.7" font-size="22" font-weight="bold" fill="#12302b">Correções rápidas</text>
+<text x="988" y="506.0" font-size="16" fill="#37474f">Localizado no código, de baixa</text>
+<text x="988" y="529.2" font-size="16" fill="#37474f">complexidade e restrito a CSS,</text>
+<text x="988" y="552.4" font-size="16" fill="#37474f">atributo HTML ou conteúdo.</text>
+<line x1="1120.0" y1="312" x2="1120.0" y2="406" stroke="#78909c" stroke-width="3" marker-end="url(#seta)"/>
+<text x="1132.0" y="366" font-size="15" font-weight="bold" fill="#78909c">sim</text>
+<rect x="1300" y="410" width="250" height="240" rx="14" fill="#ffffff" stroke="#00695c" stroke-width="3"/>
+<rect x="1300" y="410" width="250" height="62" rx="14" fill="#e0f2f1" stroke="#00695c" stroke-width="3"/>
+<text x="1318" y="432.86" font-size="22" font-weight="bold" fill="#12302b">Decisões de</text>
+<text x="1318" y="464.76" font-size="22" font-weight="bold" fill="#12302b">design</text>
+<text x="1318" y="506.0" font-size="16" fill="#37474f">Token global, componente</text>
+<text x="1318" y="529.2" font-size="16" fill="#37474f">compartilhado, estrutura,</text>
+<text x="1318" y="552.4" font-size="16" fill="#37474f">comportamento ou</text>
+<text x="1318" y="575.6" font-size="16" fill="#37474f">divergência sem regra</text>
+<text x="1318" y="598.8" font-size="16" fill="#37474f">oficial.</text>
+<rect x="50" y="672" width="1500" height="50" rx="14" fill="#f5f7f8" stroke="#cfd8dc" stroke-width="2"/>
+<text x="74" y="704.0" font-size="17" fill="#37474f">O relatório exibe as filas na ordem Correções rápidas, Decisões de design, Hipóteses para testar e Sem origem no código.</text>
+</svg>

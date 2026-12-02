@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78909c"/></marker><marker id="seta-laranja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e65100"/></marker></defs>
+<rect width="1600" height="760" fill="#ffffff"/>
+<text x="50" y="60" font-size="30" font-weight="bold" fill="#12302b">Análise das mensagens exibidas em cada captura</text>
+<text x="50" y="96" font-size="18" fill="#37474f">O inventário registra texto, tipo, forma de exibição, botões e campo associado. Três mecanismos examinam esse inventário.</text>
+<rect x="50" y="140" width="250" height="500" rx="14" fill="#ffffff" stroke="#455a64" stroke-width="3"/>
+<rect x="50" y="140" width="250" height="62" rx="14" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+<text x="68" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Inventário</text>
+<text x="68" y="236" font-size="16" font-weight="bold" fill="#78909c">Tipos de mensagem</text>
+<rect x="68" y="254" width="214" height="34" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+<text x="84" y="277" font-size="17" fill="#12302b">erro</text>
+<rect x="68" y="300" width="214" height="34" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+<text x="84" y="323" font-size="17" fill="#12302b">aviso</text>
+<rect x="68" y="346" width="214" height="34" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+<text x="84" y="369" font-size="17" fill="#12302b">sucesso</text>
+<rect x="68" y="392" width="214" height="34" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+<text x="84" y="415" font-size="17" fill="#12302b">informação</text>
+<rect x="68" y="438" width="214" height="34" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+<text x="84" y="461" font-size="17" fill="#12302b">confirmação</text>
+<rect x="68" y="484" width="214" height="34" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+<text x="84" y="507" font-size="17" fill="#12302b">estado vazio</text>
+<rect x="68" y="530" width="214" height="34" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+<text x="84" y="553" font-size="17" fill="#12302b">carregamento</text>
+<text x="68" y="596.0" font-size="15" fill="#37474f">Campos com erro e sem texto</text>
+<text x="68" y="617.75" font-size="15" fill="#37474f">entram no inventário.</text>
+<rect x="360" y="140" width="380" height="500" rx="14" fill="#ffffff" stroke="#00695c" stroke-width="3"/>
+<rect x="360" y="140" width="380" height="62" rx="14" fill="#e0f2f1" stroke="#00695c" stroke-width="3"/>
+<text x="378" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Verificações automáticas</text>
+<text x="380" y="262" font-size="54" font-weight="bold" fill="#00695c">10</text>
+<text x="460" y="262" font-size="22" font-weight="bold" fill="#12302b">regras</text>
+<circle cx="388" cy="292" r="4" fill="#00695c"/>
+<text x="402" y="297" font-size="15" fill="#37474f">Código técnico na mensagem</text>
+<circle cx="388" cy="321" r="4" fill="#00695c"/>
+<text x="402" y="326" font-size="15" fill="#37474f">Frase genérica como "Ocorreu um erro"</text>
+<circle cx="388" cy="350" r="4" fill="#00695c"/>
+<text x="402" y="355" font-size="15" fill="#37474f">Termo que culpa a pessoa</text>
+<circle cx="388" cy="379" r="4" fill="#00695c"/>
+<text x="402" y="384" font-size="15" fill="#37474f">Caixa alta ou exclamações repetidas</text>
+<circle cx="388" cy="408" r="4" fill="#00695c"/>
+<text x="402" y="413" font-size="15" fill="#37474f">Erro em notificação temporária</text>
+<circle cx="388" cy="437" r="4" fill="#00695c"/>
+<text x="402" y="442" font-size="15" fill="#37474f">Campo com erro sem texto</text>
+<circle cx="388" cy="466" r="4" fill="#00695c"/>
+<text x="402" y="471" font-size="15" fill="#37474f">Confirmação com botões Sim e Não</text>
+<circle cx="388" cy="495" r="4" fill="#00695c"/>
+<text x="402" y="500" font-size="15" fill="#37474f">Confirmação que não diz o que fará</text>
+<circle cx="388" cy="524" r="4" fill="#00695c"/>
+<text x="402" y="529" font-size="15" fill="#37474f">Estado vazio sem próxima ação</text>
+<circle cx="388" cy="553" r="4" fill="#00695c"/>
+<text x="402" y="558" font-size="15" fill="#37474f">Estado vazio junto do carregamento</text>
+<line x1="380" y1="590" x2="720" y2="590" stroke="#cfd8dc" stroke-width="2"/>
+<text x="380" y="618.0" font-size="16" font-weight="bold" fill="#12302b">Saída: achado com status para revisão</text>
+<rect x="765" y="140" width="380" height="500" rx="14" fill="#ffffff" stroke="#00695c" stroke-width="3"/>
+<rect x="765" y="140" width="380" height="62" rx="14" fill="#e0f2f1" stroke="#00695c" stroke-width="3"/>
+<text x="783" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Diretrizes citáveis</text>
+<text x="785" y="262" font-size="54" font-weight="bold" fill="#00695c">30</text>
+<text x="865" y="262" font-size="22" font-weight="bold" fill="#12302b">diretrizes</text>
+<text x="785" y="300" font-size="17" fill="#12302b">Erro</text>
+<rect x="915" y="280" width="180" height="26" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="1105" y="300" font-size="17" font-weight="bold" fill="#12302b">12</text>
+<text x="785" y="352" font-size="17" fill="#12302b">Notificação</text>
+<rect x="915" y="332" width="90" height="26" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="1015" y="352" font-size="17" font-weight="bold" fill="#12302b">6</text>
+<text x="785" y="404" font-size="17" fill="#12302b">Confirmação</text>
+<rect x="915" y="384" width="75" height="26" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="1000" y="404" font-size="17" font-weight="bold" fill="#12302b">5</text>
+<text x="785" y="456" font-size="17" fill="#12302b">Estado vazio</text>
+<rect x="915" y="436" width="60" height="26" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="985" y="456" font-size="17" font-weight="bold" fill="#12302b">4</text>
+<text x="785" y="508" font-size="17" fill="#12302b">Formulário</text>
+<rect x="915" y="488" width="45" height="26" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="970" y="508" font-size="17" font-weight="bold" fill="#12302b">3</text>
+<text x="785" y="560.0" font-size="15" fill="#37474f">Ids por grupo, como E-V1, N-2, C-4, V-1 e</text>
+<text x="785" y="581.75" font-size="15" fill="#37474f">F-3.</text>
+<line x1="785" y1="590" x2="1125" y2="590" stroke="#cfd8dc" stroke-width="2"/>
+<text x="785" y="618.0" font-size="16" font-weight="bold" fill="#12302b">Saída: id citado no achado, como E-C3</text>
+<rect x="1170" y="140" width="380" height="500" rx="14" fill="#ffffff" stroke="#e65100" stroke-width="3"/>
+<rect x="1170" y="140" width="380" height="62" rx="14" fill="#fff3e0" stroke="#e65100" stroke-width="3"/>
+<text x="1188" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Rubrica de mensagens</text>
+<text x="1190" y="262" font-size="54" font-weight="bold" fill="#e65100">12</text>
+<text x="1270" y="262" font-size="22" font-weight="bold" fill="#12302b">diretrizes</text>
+<text x="1190" y="300.0" font-size="16" fill="#37474f">Cada mensagem de erro e de aviso recebe</text>
+<text x="1190" y="323.2" font-size="16" fill="#37474f">nota de 1 a 4 nas diretrizes de</text>
+<text x="1190" y="346.4" font-size="16" fill="#37474f">visibilidade, comunicação e eficiência.</text>
+<rect x="1190" y="384" width="40" height="34" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="1210" y="408" font-size="19" font-weight="bold" text-anchor="middle" fill="#e65100">A</text>
+<text x="1246" y="408" font-size="17" fill="#12302b">média a partir de 3,3</text>
+<rect x="1190" y="430" width="40" height="34" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="1210" y="454" font-size="19" font-weight="bold" text-anchor="middle" fill="#e65100">B</text>
+<text x="1246" y="454" font-size="17" fill="#12302b">a partir de 2,5</text>
+<rect x="1190" y="476" width="40" height="34" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="1210" y="500" font-size="19" font-weight="bold" text-anchor="middle" fill="#e65100">C</text>
+<text x="1246" y="500" font-size="17" fill="#12302b">a partir de 1,6</text>
+<rect x="1190" y="522" width="40" height="34" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="1210" y="546" font-size="19" font-weight="bold" text-anchor="middle" fill="#e65100">D</text>
+<text x="1246" y="546" font-size="17" fill="#12302b">abaixo de 1,6</text>
+<line x1="1190" y1="590" x2="1530" y2="590" stroke="#cfd8dc" stroke-width="2"/>
+<text x="1190" y="618.0" font-size="16" font-weight="bold" fill="#12302b">Saída: conceito de A a D</text>
+<rect x="50" y="664" width="1500" height="72" rx="14" fill="#f5f7f8" stroke="#cfd8dc" stroke-width="2"/>
+<text x="74" y="696.0" font-size="17" fill="#37474f">O parecer do Claude decide se o padrão apontado pela verificação automática prejudica a pessoa naquele contexto. O catálogo completo está em</text>
+<text x="74" y="720.65" font-size="17" fill="#37474f">references/mensagens.md.</text>
+</svg>

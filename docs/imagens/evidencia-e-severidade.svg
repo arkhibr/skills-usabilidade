@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78909c"/></marker><marker id="seta-laranja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e65100"/></marker></defs>
+<rect width="1600" height="800" fill="#ffffff"/>
+<text x="50" y="60" font-size="30" font-weight="bold" fill="#12302b">Tipos de evidência e réguas de severidade</text>
+<text x="50" y="96" font-size="18" fill="#37474f">Nenhuma hipótese é promovida a fato sem medição ou teste. A severidade prevista fica separada da severidade medida.</text>
+<rect x="50" y="140" width="480" height="220" rx="14" fill="#ffffff" stroke="#00695c" stroke-width="3"/>
+<rect x="50" y="140" width="480" height="62" rx="14" fill="#e0f2f1" stroke="#00695c" stroke-width="3"/>
+<text x="68" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Confirmado</text>
+<text x="70" y="236.0" font-size="18" font-weight="bold" fill="#12302b">Uma regra ou medição da coleta mostrou o</text>
+<text x="70" y="262.1" font-size="18" font-weight="bold" fill="#12302b">problema.</text>
+<text x="70" y="302.2" font-size="17" fill="#37474f">Exemplo: variantes de cor medidas que divergem do</text>
+<text x="70" y="326.84999999999997" font-size="17" fill="#37474f">token do design system.</text>
+<rect x="560" y="140" width="480" height="220" rx="14" fill="#ffffff" stroke="#455a64" stroke-width="3"/>
+<rect x="560" y="140" width="480" height="62" rx="14" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+<text x="578" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Para revisão</text>
+<text x="580" y="236.0" font-size="18" font-weight="bold" fill="#12302b">O resultado automático é inconclusivo e o</text>
+<text x="580" y="262.1" font-size="18" font-weight="bold" fill="#12302b">parecer decide.</text>
+<text x="580" y="302.2" font-size="17" fill="#37474f">Exemplo: mensagem com código técnico apontada</text>
+<text x="580" y="326.84999999999997" font-size="17" fill="#37474f">pela verificação automática.</text>
+<rect x="1070" y="140" width="480" height="220" rx="14" fill="#ffffff" stroke="#e65100" stroke-width="3"/>
+<rect x="1070" y="140" width="480" height="62" rx="14" fill="#fff3e0" stroke="#e65100" stroke-width="3"/>
+<text x="1088" y="179.4" font-size="24" font-weight="bold" fill="#12302b">Hipótese</text>
+<text x="1090" y="236.0" font-size="18" font-weight="bold" fill="#12302b">Previsão do avaliador, sem medição que a</text>
+<text x="1090" y="262.1" font-size="18" font-weight="bold" fill="#12302b">confirme.</text>
+<text x="1090" y="302.2" font-size="17" fill="#37474f">Segue para teste-com-usuarios.md como "Se</text>
+<text x="1090" y="326.84999999999997" font-size="17" fill="#37474f">proposta, então comportamento esperado".</text>
+<path d="M 1310 364 L 1310 404 L 290 404 L 290 372" fill="none" stroke="#e65100" stroke-width="3" marker-end="url(#seta-laranja)"/>
+<text x="800" y="432" font-size="15" font-weight="bold" text-anchor="middle" fill="#e65100">measured: true com achado confirmado relacionado promove a hipótese a confirmado</text>
+<text x="50" y="500" font-size="20" font-weight="bold" fill="#12302b">Severidade heurística, prevista pelo avaliador</text>
+<text x="830" y="500" font-size="20" font-weight="bold" fill="#12302b">Severidade das verificações automáticas</text>
+<rect x="50" y="522" width="130" height="44" rx="8" fill="#bf360c" stroke="#bf360c" stroke-width="2"/>
+<text x="115" y="551" font-size="18" font-weight="bold" text-anchor="middle" fill="#ffffff">Crítico</text>
+<text x="196" y="551" font-size="17" fill="#37474f">Impede a tarefa ou leva a erro irreversível</text>
+<rect x="830" y="522" width="150" height="44" rx="8" fill="#ffffff" stroke="#bf360c" stroke-width="3"/>
+<text x="905" y="551" font-size="17" font-family="Menlo, monospace" text-anchor="middle" fill="#12302b">critical</text>
+<line x1="650" y1="544" x2="822" y2="544" stroke="#cfd8dc" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#seta)"/>
+<rect x="50" y="578" width="130" height="44" rx="8" fill="#e65100" stroke="#e65100" stroke-width="2"/>
+<text x="115" y="607" font-size="18" font-weight="bold" text-anchor="middle" fill="#ffffff">Alto</text>
+<text x="196" y="607" font-size="17" fill="#37474f">Desvio significativo, retrabalho ou apoio</text>
+<rect x="830" y="578" width="150" height="44" rx="8" fill="#ffffff" stroke="#e65100" stroke-width="3"/>
+<text x="905" y="607" font-size="17" font-family="Menlo, monospace" text-anchor="middle" fill="#12302b">serious</text>
+<line x1="650" y1="600" x2="822" y2="600" stroke="#cfd8dc" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#seta)"/>
+<rect x="50" y="634" width="130" height="44" rx="8" fill="#fb8c00" stroke="#fb8c00" stroke-width="2"/>
+<text x="115" y="663" font-size="18" font-weight="bold" text-anchor="middle" fill="#12302b">Médio</text>
+<text x="196" y="663" font-size="17" fill="#37474f">Hesitação, tentativa e erro ou desconforto</text>
+<rect x="830" y="634" width="150" height="44" rx="8" fill="#ffffff" stroke="#fb8c00" stroke-width="3"/>
+<text x="905" y="663" font-size="17" font-family="Menlo, monospace" text-anchor="middle" fill="#12302b">moderate</text>
+<line x1="650" y1="656" x2="822" y2="656" stroke="#cfd8dc" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#seta)"/>
+<rect x="50" y="690" width="130" height="44" rx="8" fill="#ffb74d" stroke="#ffb74d" stroke-width="2"/>
+<text x="115" y="719" font-size="18" font-weight="bold" text-anchor="middle" fill="#12302b">Baixo</text>
+<text x="196" y="719" font-size="17" fill="#37474f">Ruído percebido, sem impacto no percurso</text>
+<rect x="830" y="690" width="150" height="44" rx="8" fill="#ffffff" stroke="#ffb74d" stroke-width="3"/>
+<text x="905" y="719" font-size="17" font-family="Menlo, monospace" text-anchor="middle" fill="#12302b">minor</text>
+<line x1="650" y1="712" x2="822" y2="712" stroke="#cfd8dc" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#seta)"/>
+<text x="1010" y="550.0" font-size="17" fill="#37474f">Consistência, design system e mensagens mantêm a própria</text>
+<text x="1010" y="574.65" font-size="17" fill="#37474f">severidade e nunca recebem a severidade heurística.</text>
+<text x="1010" y="670.0" font-size="17" fill="#37474f">A finalização grava a equivalência só para o filtro único</text>
+<text x="1010" y="694.65" font-size="17" fill="#37474f">do relatório.</text>
+</svg>

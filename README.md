@@ -4,12 +4,15 @@ Este repositório reúne skills do Claude para avaliação de usabilidade de apl
 
 A skill foi construída para equipes de produto, design e engenharia que precisam de uma avaliação repetível, com critérios explícitos e rastreáveis. Cada achado indica a tela, o estado, o perfil, a região da captura, a heurística aplicada e, quando há acesso ao código, o arquivo e a linha que originam o problema.
 
+![Esteira da avaliação em cinco etapas: coleta e localização por scripts determinísticos, parecer e confirmação no código feitos pelo Claude, e finalização por script que valida os achados e gera report.html, audit.json, findings.csv e teste-com-usuarios.md.](docs/imagens/esteira-da-avaliacao.png)
+
 ## Conteúdo
 
 | Pasta ou arquivo | Conteúdo |
 | --- | --- |
 | [`skills/audit-ui-design-system/`](skills/audit-ui-design-system/) | A skill completa: `SKILL.md`, scripts, app local, instaladores, referências e exemplos de contrato. |
 | [`exemplos/`](exemplos/) | Exemplos de cenário com estados de mensagem, de item do parecer e de rubrica de mensagens. |
+| [`docs/imagens/`](docs/imagens/) | Figuras deste README em SVG e PNG e o gerador `gerar_figuras.py`. |
 | [`LICENSE`](LICENSE) | Licença MIT. |
 
 ## O que a skill faz
@@ -19,6 +22,8 @@ A skill foi construída para equipes de produto, design e engenharia que precisa
 A skill aplica as dez heurísticas de usabilidade de Jakob Nielsen a cada tela, estado e passo de jornada coletado. Cada heurística tem um roteiro próprio em [`references/heuristicas/`](skills/audit-ui-design-system/references/heuristicas/README.md), com o que observar na tela, o que conferir no código, a evidência a registrar, as interpretações equivocadas comuns e um exemplo de achado completo.
 
 Todo achado do parecer segue a mesma cadeia de orientação: observado, interpretação, heurística, outras explicações, proposta, como validar e para aprender. A finalização recusa o achado que tem algum elo vazio, que cita uma tela ausente da coleta ou que aponta um seletor inexistente na captura.
+
+![Cadeia de orientação de um achado da heurística 6 na tela de edição de meta, com os sete elos preenchidos: observado, interpretação, heurística, outras explicações, proposta, como validar e para aprender.](docs/imagens/cadeia-do-achado.png)
 
 ### Análise de mensagens com as diretrizes do Nielsen Norman Group
 
@@ -31,6 +36,8 @@ A análise de mensagens usa três mecanismos:
 3. **Rubrica de mensagens de erro.** Cada mensagem de erro e de aviso recebe nota de 1 a 4 em cada uma das 12 diretrizes do *Error Messages Scoring Rubric*, e a média vira um conceito de A a D por mensagem, por diretriz e no total.
 
 O catálogo das diretrizes, os critérios da rubrica e o modo de provocar as mensagens na coleta estão em [`references/mensagens.md`](skills/audit-ui-design-system/references/mensagens.md).
+
+![Inventário de mensagens examinado por três mecanismos: dez verificações automáticas que geram achados para revisão, trinta diretrizes citáveis divididas em erro, notificação, confirmação, estado vazio e formulário, e a rubrica de doze diretrizes que converte a nota média em conceito de A a D.](docs/imagens/analise-de-mensagens.png)
 
 ### Consistência entre telas e aderência ao design system
 
@@ -50,6 +57,8 @@ A finalização gera um relatório HTML autocontido, sem CDN nem telemetria, com
 | Decisões de design | Mudança em *token* global, componente compartilhado, estrutura, comportamento ou divergência sem regra oficial. |
 | Hipóteses para testar | Previsão do avaliador sem medição que a confirme. |
 | Sem origem no código | Problema confirmado ou para revisão que ainda não tem arquivo e linha. |
+
+![Árvore de decisão das filas de esforço: hipótese vai para Hipóteses para testar, achado sem arquivo e linha vai para Sem origem no código, achado confirmado de baixa complexidade restrito a CSS, atributo HTML ou conteúdo vai para Correções rápidas, e os demais vão para Decisões de design.](docs/imagens/filas-de-esforco.png)
 
 As hipóteses são convertidas no arquivo `teste-com-usuarios.md`, que serve de entrada para um teste de usabilidade com pessoas usuárias.
 
@@ -100,6 +109,8 @@ Para instalar a skill apenas em um projeto, copiar a pasta para `.claude/skills/
 O pacote para envio em *Customize* e *Skills* é gerado com `python3 scripts/package.py` a partir da pasta da skill. Na web, sem navegador local nem acesso a sites autenticados, a skill se limita a revisar uma coleta já produzida, conforme [`references/claude.md`](skills/audit-ui-design-system/references/claude.md).
 
 ## Formas de uso
+
+![Quatro formas de uso: conversa no Claude Code, app local e execução manual cobrem navegador, login e código, e o Claude na web se limita a revisar uma coleta já produzida.](docs/imagens/formas-de-uso.png)
 
 ### Conversa no Claude Code
 
@@ -173,6 +184,8 @@ Os exemplos usam um sistema fictício de gestão de metas. Os nomes de tela, per
 - **Duas réguas de severidade.** A severidade heurística (crítico, alto, médio e baixo) é previsão do avaliador e fica separada da severidade das verificações automáticas.
 - **Nada inventado.** Nenhum achado afirma comportamento de usuário sem dado, e nenhuma URL, captura, medição ou norma é fabricada.
 - **Dados protegidos.** Credenciais, sessões e cookies ficam fora do pacote e da pasta de resultados. Elementos com dados pessoais são mascarados nas capturas e no inventário.
+
+![Três tipos de evidência, confirmado, para revisão e hipótese, com a promoção da hipótese a confirmado por medição, e as duas réguas de severidade lado a lado: crítico, alto, médio e baixo para a previsão do avaliador e critical, serious, moderate e minor para as verificações automáticas.](docs/imagens/evidencia-e-severidade.png)
 
 ## Bases conceituais
 
