@@ -82,7 +82,7 @@ As hipóteses são convertidas no arquivo `teste-com-usuarios.md`, que serve de 
 ### Mac
 
 ```bash
-git clone https://github.com/marco-mendes/skills-usabilidade.git
+git clone https://github.com/arkhibr/skills-usabilidade.git
 cd skills-usabilidade/skills/audit-ui-design-system
 ./instalar-mac.command
 ```
