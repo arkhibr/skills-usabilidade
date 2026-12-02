@@ -1,0 +1,24 @@
+{
+  "name": "audit-ui-design-system",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node app/start.mjs",
+    "instalar": "node app/instalar.mjs",
+    "audit": "node scripts/audit.mjs",
+    "test": "node --test scripts/test/*.test.mjs app/test/*.test.mjs"
+  },
+  "dependencies": {
+    "@babel/parser": "8.0.8",
+    "playwright": "1.62.1",
+    "postcss": "8.5.31"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.0"
+  }
+}

@@ -1,0 +1,81 @@
+:root{--fundo:#eef1f4;--papel:#fff;--tinta:#16212c;--suave:#586675;--linha:#cfd6dd;--acento:#0e6a6a;--acento-tinta:#fff;--alerta:#8a5a00;--erro:#a32d2d;--ok:#1d6b3b;--foco:#0b57d0}
+@media (prefers-color-scheme:dark){:root{--fundo:#11161b;--papel:#1a2128;--tinta:#e8edf1;--suave:#9aa7b3;--linha:#2f3943;--acento:#5cc4c4;--acento-tinta:#06201f;--alerta:#e6b455;--erro:#f09a9a;--ok:#7fd49b;--foco:#8ab4f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,legend{font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:600;letter-spacing:-.005em}
+.topo{padding:1.4rem clamp(1rem,3vw,2.5rem) .4rem}.topo h1{margin:0;font-size:1.6rem}
+.saida{margin:.3rem 0 0;color:var(--suave);font-size:.92rem}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
+.grade{display:grid;grid-template-columns:minmax(0,38rem) minmax(0,1fr);gap:1.5rem;padding:1rem clamp(1rem,3vw,2.5rem) 3rem;align-items:start}
+@media (max-width:62rem){.grade{grid-template-columns:minmax(0,1fr)}}
+fieldset{background:var(--papel);border:1px solid var(--linha);border-radius:8px;margin:0 0 1rem;padding:.9rem 1.1rem 1.1rem}
+legend{font-size:1.05rem;padding:0 .4rem}
+.campo{display:block;margin:.8rem 0 0;font-weight:600;font-size:.95rem}
+.dica{display:block;font-weight:400;color:var(--suave);font-size:.86rem;margin:.1rem 0 .3rem;max-width:60ch}
+input[type=text],input[type=url],select,textarea{display:block;width:100%;margin-top:.3rem;padding:.5rem .65rem;border:1px solid var(--linha);border-radius:6px;background:var(--fundo);color:var(--tinta);font:inherit;font-weight:400}
+textarea{resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,.log:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media (max-width:34rem){.par{grid-template-columns:1fr}}
+.grupo{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.6rem 0 0}
+.opcao{display:flex;gap:.45rem;align-items:center;font-weight:400}
+.opcao input{width:1.05rem;height:1.05rem;accent-color:var(--acento)}
+button{font:inherit;font-weight:600;border-radius:6px;padding:.6rem 1.1rem;cursor:pointer;border:1px solid var(--linha)}
+.primario{background:var(--acento);color:var(--acento-tinta);border-color:var(--acento)}
+.secundario{background:var(--papel);color:var(--tinta)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.acoes{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.exploracao{margin:.8rem 0 0;padding:.7rem .9rem;border:1px solid var(--linha);border-radius:6px}.exploracao .par{margin-top:.2rem}
+input[type=number]{display:block;width:100%;margin-top:.3rem;padding:.5rem .65rem;border:1px solid var(--linha);border-radius:6px;background:var(--fundo);color:var(--tinta);font:inherit}
+input:disabled{opacity:.55}
+.aviso button{margin-left:.4rem;padding:.3rem .8rem;font-size:.9rem}
+.erros{margin:0;color:var(--erro);font-size:.92rem}
+.andamento{position:sticky;top:1rem;display:grid;gap:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+@media (max-width:62rem){.andamento{position:static;max-height:none}}
+.andamento section{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:.9rem 1.1rem}
+.andamento h2{margin:0 0 .5rem;font-size:1.1rem}
+.situacao{margin:0 0 .6rem;color:var(--suave)}
+.aviso{margin:.4rem 0;padding:.55rem .75rem;border-left:4px solid var(--alerta);background:var(--fundo);font-size:.93rem}
+.etapas{margin:.4rem 0 .8rem;padding:0;list-style:none;counter-reset:etapa;display:grid;gap:.15rem}
+.etapas li{counter-increment:etapa;display:grid;grid-template-columns:1.6rem 1fr auto;gap:.4rem;align-items:baseline;padding:.2rem 0;color:var(--suave)}
+.etapas li::before{content:counter(etapa);font-variant-numeric:tabular-nums;text-align:right;color:var(--suave)}
+.etapas .estado{font-size:.82rem}
+.etapas li[data-estado=iniciada]{color:var(--tinta);font-weight:600}.etapas li[data-estado=iniciada] .estado{color:var(--alerta)}
+.etapas li[data-estado=concluida]{color:var(--tinta)}.etapas li[data-estado=concluida] .estado{color:var(--ok)}
+.etapas li[data-estado=falhou]{color:var(--erro);font-weight:600}
+.resultado{margin:.6rem 0;padding:.7rem .8rem;border:1px solid var(--ok);border-radius:6px}.resultado p{margin:0 0 .4rem}
+.caminho{display:flex;gap:.5rem}.caminho input{margin:0;font:.85rem ui-monospace,Menlo,monospace}
+details{margin-top:.5rem}summary{cursor:pointer;font-weight:600;font-size:.93rem}
+.log{margin:.5rem 0 0;max-height:18rem;overflow:auto;background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:.6rem .7rem;font:.8rem/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.historico{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.historico li{border-top:1px solid var(--linha);padding-top:.5rem}.historico li:first-child{border-top:0;padding-top:0}
+.historico .nome{font-weight:600}.historico .meta{color:var(--suave);font-size:.86rem}
+.historico .st{font-size:.82rem;font-weight:600;margin-left:.4rem}
+.st-concluida{color:var(--ok)}.st-bloqueada{color:var(--erro)}.st-em-execucao{color:var(--alerta)}
+.historico .bloq{margin:.25rem 0 0;padding-left:1.1rem;color:var(--erro);font-size:.86rem}
+.historico button{padding:.25rem .6rem;font-size:.85rem;margin-top:.35rem;margin-right:.4rem}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.abas{display:flex;gap:.25rem;border-bottom:1px solid var(--linha);margin:.6rem clamp(1rem,3vw,2.5rem) 0}
+.abas [role=tab]{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--suave);padding:.6rem 1rem;margin-bottom:-1px}
+.abas [role=tab][aria-selected=true]{color:var(--tinta);border-bottom-color:var(--acento)}
+.abas [role=tab]:focus-visible{outline-offset:-3px}
+[role=tabpanel][hidden]{display:none}
+.metodologia{max-width:62rem;padding:1rem clamp(1rem,3vw,2.5rem) 3rem}
+.metodologia h2{font-size:1.25rem;margin:2.2rem 0 .6rem}.metodologia p,.metodologia li{max-width:75ch}
+.metodologia .n{display:inline-block;min-width:1.6rem;margin-right:.5rem;color:var(--suave)}
+.metodologia a{color:var(--foco)}
+.metodologia .table-wrap{overflow-x:auto}.metodologia table{border-collapse:collapse;width:100%;font-size:.93rem}
+.metodologia th,.metodologia td{border:1px solid var(--linha);padding:.45rem .6rem;text-align:left;vertical-align:top}.metodologia th{background:var(--papel)}
+.metodologia .toc{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0}.metodologia .toc ol{margin:.3rem 0;padding-left:1.2rem;columns:2}
+@media (max-width:40rem){.metodologia .toc ol{columns:1}}
+.metodologia .eyebrow{font-size:.8rem;color:var(--suave);font-weight:700}
+.metodologia .callout,.metodologia .note{border-left:4px solid var(--acento);background:var(--papel);padding:.7rem 1rem;border-radius:0 8px 8px 0}
+.metodologia .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.metodologia .compare>div{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:.8rem 1rem}
+.metodologia .bad{border-left:4px solid var(--erro)!important}.metodologia .good{border-left:4px solid var(--ok)!important}.metodologia .help{color:var(--suave);font-size:.9rem}
+.metodologia .chip{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:0 .6rem;font-size:.8rem;font-weight:600}
+.metodologia .s-concluido{color:var(--ok)}.metodologia .s-solicitado{color:var(--alerta)}.metodologia .s-novo{color:var(--foco)}
+.metodologia .lane{display:inline-block;border:1px solid var(--linha);border-radius:6px;padding:0 .5rem;font-size:.85rem;font-weight:600}
+.metodologia .l-uv{color:var(--alerta)}.metodologia .l-un{color:var(--suave)}.metodologia .l-si{color:var(--ok)}.metodologia .l-dd{color:var(--foco)}
+.metodologia code{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:0 .3rem}
+.metodologia .tight li,.metodologia .chain li,.metodologia .steps li{margin:.3rem 0}.metodologia .refs li{font-size:.93rem}

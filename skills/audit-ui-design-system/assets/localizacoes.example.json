@@ -1,0 +1,11 @@
+[
+  {
+    "findingId": "F-5e6f7a8b",
+    "sourceLocation": "portal-metas/src/app/metas/meta-edicao.component.html:42",
+    "note": "Botão de salvar declarado no template do componente de edição. O texto vem da chave metas.salvar do arquivo de traduções."
+  },
+  {
+    "findingId": "F-1a2b3c4d",
+    "sourceLocation": "portal-metas/src/styles/_status.scss:18"
+  }
+]

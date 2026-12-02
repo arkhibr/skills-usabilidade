@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Cadastro de meta sem confirmação visível após salvar",
+    "heuristic": 1,
+    "usabilitySeverity": "alto",
+    "screen": "cadastrar-meta",
+    "state": "confirmacao",
+    "profile": "colaborador",
+    "viewport": "1366x768",
+    "region": {
+      "selector": "#salvar-meta"
+    },
+    "observed": "Na captura do passo confirmacao, depois do clique em Salvar meta, a tela mostra o mesmo formulário preenchido, sem mensagem, sem indicador de carregamento e com o botão #salvar-meta ainda habilitado.",
+    "interpretation": "A pessoa do perfil colaborador pode não saber se a meta foi gravada e tende a clicar de novo ou a sair da tela para conferir na lista, o que pode gerar metas duplicadas.",
+    "heuristicRationale": "A heurística 1 pede retorno perceptível para toda ação que altera dados. Salvar uma meta altera dados e a tela não apresenta resposta.",
+    "alternatives": [
+      "A mensagem pode aparecer depois de um tempo maior do que o aguardado pelo passo da jornada.",
+      "O ambiente de homologação pode estar com o serviço de notificações desligado."
+    ],
+    "proposal": "Exibir a mensagem de sucesso do componente de alerta do design system em uma região role=status e desabilitar o botão durante o envio.",
+    "validation": "Repetir a jornada com waitFor na região de mensagem e, em teste com usuários, observar se a pessoa clica em Salvar meta mais de uma vez.",
+    "expectedBehavior": "a pessoa clica em Salvar meta uma única vez e segue para a lista sem voltar para conferir se a meta foi gravada",
+    "learning": "Retorno de sistema é a confirmação de que a ação teve efeito. Sem ele, a pessoa repete a ação ou abandona a tarefa para verificar o resultado em outro lugar. Ver references/heuristicas/h01-visibilidade-do-status.md.",
+    "changeTypes": [
+      "JavaScript",
+      "Content"
+    ]
+  },
+  {
+    "title": "Etiqueta Em andamento com azul diferente das demais telas",
+    "heuristic": 4,
+    "usabilitySeverity": "baixo",
+    "screen": "metas-lista",
+    "state": "inicial",
+    "profile": "gestor",
+    "viewport": "1366x768",
+    "region": {
+      "selector": "#lista-metas > tbody > tr:nth-of-type(1) > td:nth-of-type(4) > span"
+    },
+    "observed": "A medição de consistência registrou a etiqueta .tag-status com fundo rgb(26, 115, 232) na lista de metas, enquanto as outras quatro telas usam rgb(0, 94, 184), valor do token color.status.andamento lido do código.",
+    "interpretation": "A pessoa do perfil gestor pode interpretar a cor diferente como um status diferente e perder tempo comparando a etiqueta com as de outras telas, principalmente ao alternar entre a lista e o painel.",
+    "heuristicRationale": "A heurística 4 pede que o mesmo elemento tenha a mesma aparência em todo o sistema. A etiqueta de status é o mesmo componente com duas cores medidas.",
+    "alternatives": [
+      "A lista de metas pode usar uma variante de etiqueta para metas com prazo próximo, ainda sem documentação no design system.",
+      "A folha de estilo da tela pode ter sido escrita antes da criação do token e nunca migrada."
+    ],
+    "proposal": "Aplicar o token color.status.andamento à etiqueta da lista de metas, removendo o valor literal da folha de estilo da tela.",
+    "validation": "Repetir a coleta e confirmar que o grupo de consistência da etiqueta passa a ter uma única variante. Conferir com o time de design se a variante era intencional.",
+    "expectedBehavior": "a pessoa do perfil gestor associa a etiqueta ao mesmo status em todas as telas, sem comparar cores entre elas",
+    "learning": "Consistência permite que a pessoa aprenda o significado de um elemento uma vez e o reconheça em todas as telas. A medição automática encontra a variação e o avaliador decide se ela é defeito ou variante legítima. Ver references/heuristicas/h04-consistencia-e-padroes.md.",
+    "measured": true,
+    "relatedFindings": [
+      "F-1a2b3c4d"
+    ],
+    "changeTypes": [
+      "CSS"
+    ]
+  },
+  {
+    "title": "Erro de validação da meta com código técnico e sem indicar o campo",
+    "heuristic": 9,
+    "usabilitySeverity": "alto",
+    "screen": "meta-edicao",
+    "state": "erro-validacao",
+    "profile": "colaborador",
+    "viewport": "1366x768",
+    "region": {
+      "x": 240,
+      "y": 172,
+      "width": 880,
+      "height": 56
+    },
+    "observed": "Depois do envio com o campo Peso da meta vazio, o topo do formulário exibe Erro 422: falha na validação. Nenhum campo recebe destaque e o retrato do DOM não registra aria-invalid em nenhum campo.",
+    "interpretation": "A pessoa do perfil colaborador não sabe qual campo corrigir e pode revisar o formulário inteiro ou desistir do cadastro, principalmente em formulários com muitos campos.",
+    "heuristicRationale": "A heurística 9 pede mensagem em linguagem simples, que indique o problema e a solução. A mensagem traz um código HTTP e não identifica o campo.",
+    "alternatives": [
+      "A mensagem detalhada por campo pode existir e falhar só em homologação por diferença de versão da API.",
+      "O componente de formulário pode marcar os campos apenas depois de a pessoa sair de cada um."
+    ],
+    "proposal": "Exibir a mensagem junto ao campo Peso da meta com o texto Informe o peso da meta em percentual, marcar o campo com aria-invalid e levar o foco a ele.",
+    "validation": "Conferir no código se a resposta da API traz o nome do campo e, em teste com usuários, observar quanto tempo a pessoa leva para corrigir o formulário após o erro.",
+    "expectedBehavior": "a pessoa identifica o campo Peso da meta como causa do erro e corrige o formulário sem revisar os demais campos",
+    "learning": "Uma boa mensagem de erro diz o que aconteceu, onde aconteceu e como resolver, perto do lugar em que a pessoa vai agir. Código técnico ajuda o suporte e precisa de tradução para quem usa o sistema. Ver references/heuristicas/h09-recuperacao-de-erros.md.",
+    "changeTypes": [
+      "Content",
+      "HTML-attributes",
+      "JavaScript"
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Erro de peso da meta sem dizer o valor aceito no cadastro de meta",
+    "heuristic": 9,
+    "usabilitySeverity": "alto",
+    "screen": "meta-edicao",
+    "state": "erro-validacao",
+    "profile": "colaborador",
+    "viewport": "1366x768",
+    "region": {"selector": "#peso-erro"},
+    "messageKind": "error",
+    "messageGuidelines": ["E-C3", "E-V1"],
+    "observed": "Depois do envio com Peso da meta igual a 150, o texto Valor inválido aparece abaixo do campo #peso-meta. O texto não informa o intervalo aceito.",
+    "interpretation": "A pessoa do perfil colaborador pode tentar valores ao acaso até acertar, porque a mensagem diz que há erro e não diz o que o sistema espera.",
+    "heuristicRationale": "A heurística 9 pede que a mensagem sugira uma solução. A diretriz E-C3 pede orientação suficiente para resolver o problema com pouco esforço.",
+    "alternatives": ["O intervalo aceito pode estar escrito na ajuda do campo, fora da área capturada."],
+    "proposal": "Trocar o texto por Informe um peso entre 0 e 100 e manter o valor digitado no campo para a correção.",
+    "validation": "Em teste com usuários, pedir que a pessoa cadastre uma meta com peso acima de 100 e registrar quantas tentativas ela faz até salvar.",
+    "expectedBehavior": "a pessoa corrige o peso na primeira tentativa depois de ler a mensagem",
+    "learning": "A mensagem de erro útil diz o que aconteceu e o que fazer, com o valor esperado. Ver references/mensagens.md, diretriz E-C3.",
+    "changeTypes": ["Content"]
+  }
+]

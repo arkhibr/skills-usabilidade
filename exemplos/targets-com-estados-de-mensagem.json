@@ -1,0 +1,71 @@
+{
+  "locale": "pt-BR",
+  "viewports": [{"width": 1366, "height": 768}],
+  "maskSelectors": ["[data-private]"],
+  "loginURLPattern": "/login",
+  "profiles": [{"id": "colaborador", "storageState": "/trabalho/sessoes/colaborador.json"}],
+  "screens": [
+    {
+      "id": "meta-edicao",
+      "module": "Metas",
+      "title": "Cadastro de meta",
+      "url": "http://localhost:3000/metas/nova",
+      "readySelector": "form#form-meta",
+      "profiles": ["colaborador"],
+      "states": [
+        {"id": "inicial", "steps": []},
+        {
+          "id": "erro-validacao",
+          "steps": [
+            {"action": "fill", "selector": "#peso-meta", "value": "150"},
+            {"action": "click", "selector": "#salvar-meta"},
+            {"action": "expectVisible", "selector": "#peso-erro", "title": "A mensagem de erro do peso não aparece depois do envio"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metas-lista",
+      "module": "Metas",
+      "title": "Lista de metas",
+      "url": "http://localhost:3000/metas",
+      "readySelector": "main",
+      "profiles": ["colaborador"],
+      "states": [
+        {"id": "inicial", "steps": []},
+        {
+          "id": "filtro-sem-resultado",
+          "steps": [
+            {"action": "fill", "selector": "#busca-metas", "value": "texto que não corresponde a nenhuma meta"},
+            {"action": "press", "selector": "#busca-metas", "value": "Enter"},
+            {"action": "waitFor", "selector": "main"}
+          ]
+        },
+        {
+          "id": "confirmacao-exclusao",
+          "steps": [
+            {"action": "click", "selector": "#lista-metas tr:nth-of-type(1) .acao-excluir"},
+            {"action": "expectVisible", "selector": "[role=dialog]"}
+          ]
+        }
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "id": "cadastrar-meta",
+      "module": "Metas",
+      "title": "Cadastrar meta",
+      "url": "http://localhost:3000/metas/nova",
+      "readySelector": "form#form-meta",
+      "profiles": ["colaborador"],
+      "allowWrites": true,
+      "steps": [
+        {"action": "fill", "selector": "#titulo-meta", "value": "Meta de exemplo"},
+        {"action": "fill", "selector": "#peso-meta", "value": "20"},
+        {"action": "click", "selector": "#salvar-meta", "writes": true},
+        {"action": "waitFor", "selector": "[role=status]", "capture": "sucesso"}
+      ]
+    }
+  ]
+}

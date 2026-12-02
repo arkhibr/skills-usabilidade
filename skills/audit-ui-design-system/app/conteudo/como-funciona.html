@@ -1,0 +1,158 @@
+<!-- Conteúdo da página como-funciona.html, derivado da aba "Como funciona" do portal de 25/10/2026. -->
+<nav class="toc" aria-label="Seções do LEIA-ME">
+        <div class="eyebrow">Nesta página</div>
+        <ol>
+          <li><a href="#d-para-que">Para que serve</a></li>
+          <li><a href="#d-metodo">Avaliação heurística</a></li>
+          <li><a href="#d-heuristicas">As 10 heurísticas</a></li>
+          <li><a href="#d-evidencia">Tipos de evidência</a></li>
+          <li><a href="#d-cadeia">Cadeia de orientação</a></li>
+          <li><a href="#d-severidade">Escala de severidade</a></li>
+          <li><a href="#d-filas">Filas de esforço</a></li>
+          <li><a href="#d-opera">Como a ferramenta opera</a></li>
+          <li><a href="#d-pedido">Como preencher um pedido</a></li>
+          <li><a href="#d-relatorio">Como ler o relatório</a></li>
+          <li><a href="#d-limites">O que a ferramenta não faz</a></li>
+          <li><a href="#d-refs">Referências</a></li>
+        </ol>
+      </nav>
+<h2 id="d-para-que"><span class="n">1</span>Para que serve</h2>
+      <p>A ferramenta avalia telas e jornadas da plataforma com base em um conjunto explícito de critérios de usabilidade: as dez heurísticas de Nielsen, as diretrizes de mensagem do Nielsen Norman Group e a consistência com o design system. A ferramenta não verifica acessibilidade WCAG, que pede avaliação separada. Cada avaliação registra os critérios aplicados e a evidência de cada achado, o que permite repetir a avaliação e comparar resultados entre telas, módulos e versões.</p>
+      <p>Cada avaliação entrega três resultados: achados com evidência anexada (captura, elemento da página e, quando houver acesso ao código, arquivo e linha), uma orientação escrita para quem vai corrigir e uma separação entre o que pode ser corrigido já, o que pede decisão de design e o que só um teste com usuários pode confirmar.</p>
+
+      <h2 id="d-metodo"><span class="n">2</span>Avaliação heurística, em poucas palavras</h2>
+      <p>A avaliação heurística é um método de inspeção em que avaliadores examinam a interface à luz de um conjunto pequeno de princípios reconhecidos, chamados heurísticas. O conjunto usado aqui é o de Jakob Nielsen, publicado em 1994 nos anais da conferência CHI e mantido pelo Nielsen Norman Group.</p>
+      <p>O método identifica problemas prováveis sem a participação de usuários. Como não há observação de pessoas executando tarefas, cada problema identificado é uma previsão do avaliador. A ferramenta trata essas previsões como hipóteses e prepara o teste com usuários que as confirma ou descarta, usando um roteiro de teste de usabilidade com usuários.</p>
+
+      <h2 id="d-heuristicas"><span class="n">3</span>As 10 heurísticas</h2>
+      <p>Cada heurística tem, na ferramenta, um roteiro próprio com o que observar na tela, o que conferir no código, que evidência registrar e um exemplo de achado completo. A tabela resume o que cada uma pede e dá um exemplo típico de sistema de gestão.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Heurística</th><th>O que pede</th><th>Exemplo em sistema de gestão</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><a href="https://www.nngroup.com/articles/visibility-system-status/" target="_blank" rel="noopener">Visibilidade do status do sistema</a></td><td>A pessoa sabe, olhando a tela, onde está, se a última ação foi aceita e se precisa esperar.</td><td>Salvar uma meta sem nenhuma confirmação na tela.</td></tr>
+          <tr><td>2</td><td><a href="https://www.nngroup.com/articles/match-system-real-world/" target="_blank" rel="noopener">Correspondência com o mundo real</a></td><td>A tela usa as palavras e a ordem de informação do trabalho de quem a usa.</td><td>Status exibido como código interno, como "PEND_APROV".</td></tr>
+          <tr><td>3</td><td><a href="https://www.nngroup.com/articles/user-control-and-freedom/" target="_blank" rel="noopener">Controle e liberdade</a></td><td>Existe saída clara para cancelar, voltar ou desfazer sem perder o trabalho feito.</td><td>Formulário longo sem opção de cancelar ou salvar rascunho.</td></tr>
+          <tr><td>4</td><td><a href="https://www.nngroup.com/articles/consistency-and-standards/" target="_blank" rel="noopener">Consistência e padrões</a></td><td>O mesmo elemento parece e funciona igual em todas as telas e segue o design system.</td><td>Tags de status com cores de significado diferente em Competências e em Metas.</td></tr>
+          <tr><td>5</td><td><a href="https://www.nngroup.com/articles/slips/" target="_blank" rel="noopener">Prevenção de erros</a></td><td>O desenho impede o erro antes que ele aconteça, inclusive com confirmação em ações irreversíveis.</td><td>Excluir um ciclo de avaliação com um clique, sem confirmação.</td></tr>
+          <tr><td>6</td><td><a href="https://www.nngroup.com/articles/recognition-and-recall/" target="_blank" rel="noopener">Reconhecimento sem memorização</a></td><td>Opções e informações ficam visíveis, para que a pessoa as reconheça sem precisar lembrá-las.</td><td>Campo que pede o código do colaborador em vez de oferecer busca por nome.</td></tr>
+          <tr><td>7</td><td><a href="https://www.nngroup.com/articles/flexibility-efficiency-heuristic/" target="_blank" rel="noopener">Flexibilidade e eficiência</a></td><td>Quem repete a tarefa todo dia tem atalhos, ações em lote e filtros salvos.</td><td>Aprovar cinquenta feedbacks um a um, sem seleção em lote.</td></tr>
+          <tr><td>8</td><td><a href="https://www.nngroup.com/articles/aesthetic-minimalist-design/" target="_blank" rel="noopener">Estética e design minimalista</a></td><td>A tela mostra o que a tarefa exige e organiza o restante por prioridade.</td><td>Painel em que o indicador principal disputa espaço com seis gráficos secundários.</td></tr>
+          <tr><td>9</td><td><a href="https://www.nngroup.com/articles/error-message-guidelines/" target="_blank" rel="noopener">Recuperação de erros</a></td><td>A mensagem de erro explica o problema em linguagem simples e indica como resolver.</td><td>"Erro 500" ao enviar uma avaliação com campo obrigatório vazio.</td></tr>
+          <tr><td>10</td><td><a href="https://www.nngroup.com/articles/help-and-documentation/" target="_blank" rel="noopener">Ajuda e documentação</a></td><td>Quando a ajuda é necessária, ela aparece no ponto de uso e trata da tarefa em andamento.</td><td>Peso de competência sem explicação de como ele entra no cálculo da nota.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="callout"><strong>Heurística 4 e o design system.</strong> A consistência é a heurística com medição automática mais completa. A ferramenta compara os estilos calculados pelo navegador de elementos equivalentes em todas as telas avaliadas (cor, fundo, borda, raio, fonte e altura) e confronta as variantes com os tokens do design system. Divergência contra token lido do código do design system sai como confirmada. Divergência contra valor tirado só da documentação sai para revisão, até que o time de design revise esse valor.</p>
+      <p class="callout"><strong>Mensagens e as heurísticas 1, 5, 9 e 10.</strong> As mensagens de erro, validação, sucesso, confirmação, estado vazio e carregamento são avaliadas por 30 diretrizes do Nielsen Norman Group, cada uma com um identificador que o achado cita. As mensagens de erro recebem ainda a nota de 1 a 4 em cada uma das 12 diretrizes da rubrica de mensagens de erro, e a média vira um conceito de A a D.</p>
+
+      <h2 id="d-evidencia"><span class="n">4</span>Três tipos de evidência</h2>
+      <p>Todo achado do relatório carrega um dos três tipos abaixo. A ferramenta nunca promove uma hipótese a fato: só uma regra executada, uma medição ou um teste com usuários muda o tipo de evidência.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tipo</th><th>Quando aparece</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td><span class="chip s-concluido">Confirmado</span></td><td>Uma regra foi executada ou uma medição mostrou a divergência.</td><td>O botão primário usa a cor #1A73E8 em uma tela e o token de cor primária, #0B5CAD, nas demais.</td></tr>
+          <tr><td><span class="chip s-solicitado">Para revisão</span></td><td>O resultado automático é inconclusivo ou a régua ainda não foi oficializada.</td><td>A mensagem de erro do cadastro exibe o texto "Erro 422", padrão que a verificação de mensagens detecta e o parecer avalia no contexto.</td></tr>
+          <tr><td><span class="chip s-novo">Hipótese</span></td><td>É uma interpretação do avaliador sobre o efeito na pessoa usuária.</td><td>O menu não indica a página atual, o que pode deixar a pessoa sem saber onde está.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="d-cadeia"><span class="n">5</span>A cadeia de orientação de cada achado</h2>
+      <p>Cada achado heurístico percorre a mesma sequência de raciocínio, que separa o que foi visto do que foi interpretado e do que foi proposto. A ferramenta recusa o achado quando algum elo da sequência está vazio.</p>
+      <ol class="chain">
+        <li><strong>Observado:</strong> O que está na captura ou no código, sem interpretação, com o elemento identificado.</li>
+        <li><strong>Interpretação:</strong> Que dificuldade isso pode causar, em qual tarefa e para qual perfil de usuário.</li>
+        <li><strong>Heurística:</strong> Qual das dez se aplica e por quê.</li>
+        <li><strong>Outras explicações:</strong> Pelo menos uma causa concorrente, como regra de negócio, permissão do perfil ou dado de homologação.</li>
+        <li><strong>Proposta:</strong> A solução recomendada, de preferência com componente ou token que já existe no design system.</li>
+        <li><strong>Comportamento esperado:</strong> O que se espera observar na pessoa depois da correção.</li>
+        <li><strong>Como validar:</strong> O método que confirma a proposta: teste com usuários, métrica, revisão com Produto ou verificação no código.</li>
+        <li><strong>Para aprender:</strong> Um parágrafo curto com o conceito por trás do achado e o link para o roteiro da heurística.</li>
+      </ol>
+      <div class="compare">
+        <div class="bad"><div class="eyebrow">Achado incompleto</div><p><strong>Botão confuso.</strong> O botão é ruim e os usuários vão errar. Proposta: melhorar o botão.</p><p class="help">Faltam a separação entre observação e interpretação, a tela e o perfil afetados, a explicação alternativa e o método de verificação.</p></div>
+        <div class="good"><div class="eyebrow">Achado completo</div><p><strong>Cadastro de meta não confirma o salvamento</strong>, porque depois do clique em "Salvar" a tela permanece igual, sem mensagem nem mudança de estado (captura do passo 3 da jornada, perfil Gestor). A pessoa pode clicar de novo e duplicar a meta, o que viola a heurística 1, visibilidade do status. Uma explicação alternativa é que a confirmação exista e apareça fora da área visível em 1366 × 768. A proposta é usar o componente Toast do design system com a mensagem "Meta salva", e a validação é um teste com cinco gestores que conte os cliques repetidos em "Salvar".</p></div>
+      </div>
+
+      <h2 id="d-severidade"><span class="n">6</span>Escala de severidade</h2>
+      <p>A severidade dos achados heurísticos usa a mesma escala do roteiro de teste de usabilidade com usuários, para que o achado e o teste falem a mesma língua. Na avaliação heurística, a severidade é uma previsão do avaliador e o relatório a apresenta assim. Os achados automáticos de consistência, design system e mensagem usam a escala crítico, sério, moderado e menor, em campo separado.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Nível</th><th>Critério observável</th></tr></thead>
+        <tbody>
+          <tr><td>Crítico</td><td>Impede a conclusão da tarefa ou leva a erro irreversível.</td></tr>
+          <tr><td>Alto</td><td>A tarefa é concluída, mas com desvio significativo, retrabalho ou necessidade de apoio.</td></tr>
+          <tr><td>Médio</td><td>A conclusão vem com hesitação, tentativa e erro ou desconforto.</td></tr>
+          <tr><td>Baixo</td><td>Ruído percebido, sem impacto no percurso.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="d-filas"><span class="n">7</span>As quatro filas de esforço</h2>
+      <p>Todo achado entra em exatamente uma fila, pela ordem da tabela. A fila indica o tipo de esforço necessário para tratar o achado, e a gravidade fica registrada na escala de severidade. Correção de CSS não implica esforço baixo quando altera um token usado em centenas de telas, e por isso a ferramenta exige localização no código antes de classificar algo como "Correções rápidas".</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Fila</th><th>Regra</th><th>O que a equipe faz</th></tr></thead>
+        <tbody>
+          <tr><td><span class="lane l-uv">Hipóteses para testar</span></td><td>Hipótese heurística sem medição que a confirme.</td><td>Leva ao teste com usuários pelo arquivo <code>teste-com-usuarios.md</code>.</td></tr>
+          <tr><td><span class="lane l-un">Sem origem no código</span></td><td>Achado confirmado ou para revisão sem arquivo e linha identificados.</td><td>Pede ao desenvolvimento a pasta do módulo ou executa de novo com acesso ao código.</td></tr>
+          <tr><td><span class="lane l-si">Correções rápidas</span></td><td>Confirmado, localizado, de complexidade baixa e restrito a CSS, atributo HTML ou texto.</td><td>Abre a correção no fluxo normal de desenvolvimento.</td></tr>
+          <tr><td><span class="lane l-dd">Decisões de design</span></td><td>Todo o resto, como regra ausente no design system, componente compartilhado ou token global.</td><td>Leva à revisão do design system ou à decisão entre alternativas.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="d-opera"><span class="n">8</span>Como a ferramenta opera</h2>
+      <p>A ferramenta é um aplicativo local da skill <code>audit-ui-design-system</code>, executado na máquina de quem avalia, com acesso à aplicação e ao código. A tela de parametrização guarda o pedido, e o botão "Executar" percorre as etapas abaixo com o navegador aberto, mostrando o andamento ao vivo. Esta pasta de saída é o resultado: cada avaliação tem a própria subpasta, e o <code>index.html</code> da raiz lista todas.</p>
+      <ol class="steps">
+        <li><strong>Ambiente:</strong> Confere Node.js, Chromium, Claude Code com login, acesso ao endereço da aplicação e permissão de escrita na pasta de saída. O que faltar vira bloqueio, sem simulação de resultado.</li>
+        <li><strong>Login:</strong> Para cada perfil de teste, o app abre um navegador visível na página de login. A pessoa entra do jeito normal, com usuário e senha, SSO ou segundo fator, e clica em "Concluí o login" na tela do app. A sessão fica gravada na máquina e vale por 12 horas. Nenhuma senha passa pelo app.</li>
+        <li><strong>Exploração:</strong> Com a opção ligada, o app percorre menus, submenus e links a partir do endereço base, em largura, até a profundidade e o máximo de telas definidos na tela. Telas do mesmo molde, como os detalhes de uma lista, entram uma vez. Links de saída, de exclusão, de outro site e arquivos não são visitados. O resultado é o mapa de navegação, com o caminho de cliques até cada tela.</li>
+        <li><strong>Reconhecimento:</strong> Uma coleta rápida, já logada, lê a estrutura de cada tela. O Claude escreve, a partir dela, o roteiro de cenários com seletores reais e o contrato do design system.</li>
+        <li><strong>Coleta:</strong> Um navegador automatizado (Playwright com Chromium) abre cada tela, em cada perfil e tamanho de tela pedidos, e percorre as jornadas passo a passo. Em cada captura grava a imagem da página inteira e um retrato dos elementos, com papel, nome acessível, posição e estilos calculados. Valores digitados em campos nunca são gravados.</li>
+        <li><strong>Medições automáticas:</strong> A comparação entre telas mede a consistência, com os tokens do design system como régua. O inventário de mensagens registra os erros, avisos, sucessos, confirmações e estados vazios de cada captura e aponta padrões como código técnico, frase genérica ou erro em notificação temporária.</li>
+        <li><strong>Busca no código:</strong> Com repositório informado, clona em modo somente leitura e lista candidatos de arquivo e linha para cada achado.</li>
+        <li><strong>Parecer heurístico:</strong> O Claude lê as capturas e os retratos, aplica os roteiros das dez heurísticas e as diretrizes de mensagem, escreve os achados na cadeia de orientação e pontua cada mensagem de erro na rubrica de 12 diretrizes do Nielsen Norman Group. A finalização recusa o achado com algum elo vazio ou que aponte para uma tela ausente da coleta, e o Claude corrige uma vez antes de a execução ser bloqueada.</li>
+        <li><strong>Finalização:</strong> Classifica a natureza e a complexidade de cada correção, atribui a fila e gera o relatório, a planilha de achados, o resumo e o roteiro para teste com usuários.</li>
+      </ol>
+
+      <h2 id="d-pedido"><span class="n">9</span>Como preencher um bom pedido</h2>
+      <ul class="tight">
+        <li><strong>Telas:</strong> Quando o sistema tem muitas rotas, ligue a exploração e defina a profundidade e o máximo de telas, em vez de listar rota por rota. Sem exploração, o piloto recomendado tem de 10 a 20 telas de módulos diferentes. Recomenda-se incluir primeiro as telas com mais reclamações registradas pelo atendimento.</li>
+        <li><strong>Jornadas:</strong> Descreva a tarefa como a pessoa usuária a faria, do início ao fim, como "cadastrar uma meta trimestral com dois indicadores e salvar".</li>
+        <li><strong>Perfis:</strong> Cada perfil de permissão vê uma tela diferente. Informe os perfis usados na tarefa avaliada, como colaborador, gestor e administrador de RH.</li>
+        <li><strong>Design system:</strong> Indique a fonte oficial. A ferramenta só usa como régua regras oficializadas, e componentes com padrão ainda em aberto ficam fora da medição.</li>
+        <li><strong>Código:</strong> Sem o repositório, nenhum achado chega à fila "Correções rápidas".</li>
+        <li><strong>Gravação:</strong> Em produção, marque "Não gravar dados". Em homologação com massa de teste, a jornada pode ir até a ação final.</li>
+      </ul>
+      <p class="note">Nunca digite senha, token ou cookie na tela de parametrização. O login é feito por quem avalia, no navegador que o app abre, e o app só guarda a sessão resultante.</p>
+
+      <h2 id="d-relatorio"><span class="n">10</span>Como ler o relatório</h2>
+      <ul class="tight">
+        <li><strong>Faixa superior:</strong> Mostra a contagem das quatro filas e funciona como filtro, junto com os filtros por heurística, perfil, módulo, severidade e evidência.</li>
+        <li><strong>Árvore à esquerda:</strong> Lista módulos, telas e jornadas com o número de achados de cada um.</li>
+        <li><strong>Captura no centro:</strong> Cada marcador numerado aponta um achado e tem a cor da fila. O número e o nome da fila também aparecem em texto.</li>
+        <li><strong>Painel do achado:</strong> Traz as etiquetas de gestão, a cadeia de orientação completa, o arquivo e a linha quando localizados, e o atalho para as outras telas com o mesmo problema.</li>
+        <li><strong>Mensagens exibidas:</strong> Lista as mensagens de cada tela e estado com tipo, forma de exibição e texto, os campos marcados com erro sem texto e, quando preenchida, a rubrica de mensagens de erro com a nota por diretriz e o conceito de A a D.</li>
+        <li><strong>Inconsistências medidas:</strong> Mostra as variantes de cada grupo de elementos lado a lado, com amostras de cor, o token correspondente e as telas em que aparecem.</li>
+        <li><strong>Teste com usuários:</strong> O arquivo <code>teste-com-usuarios.md</code> converte as hipóteses em entradas para o roteiro de teste de usabilidade, e marca como lacuna o que só a equipe pode definir, como o tempo da sessão e o nível de conhecimento dos participantes.</li>
+      </ul>
+
+      <h2 id="d-limites"><span class="n">11</span>O que a ferramenta não faz</h2>
+      <ul class="tight">
+        <li>Não substitui o teste com usuários. Os achados heurísticos são previsões até que um teste os confirme.</li>
+        <li>Não avalia acessibilidade. Conformidade com a WCAG pede avaliação separada, com ferramenta automática e revisão humana próprias.</li>
+        <li>Não avalia mensagens que a coleta não provocou. Erros, sucessos e estados vazios entram só quando o pedido declara os estados que os exibem.</li>
+        <li>Não confirma inconsistência sem régua oficial. Sem tokens do design system lidos do código, a consistência entre telas sai para revisão.</li>
+        <li>Não avalia o que não foi pedido. Telas, perfis, estados e tamanhos de tela fora do pedido ficam fora do relatório, e ausência de achado não prova ausência de problema.</li>
+        <li>Não roda sem a máquina de quem executa. Exige Claude Code instalado e com login, Node.js 24 e Chromium, e a execução leva de 10 a 15 minutos para cinco telas.</li>
+        <li>Não torna leve um relatório grande. Avaliações extensas ficam pesadas para abrir e devem ser divididas por módulo.</li>
+        <li>Não captura por completo páginas com animação por rolagem. Áreas que só aparecem ao rolar podem sair em branco na captura de página inteira, e nenhum achado deve ser baseado nelas.</li>
+        <li>Não estima horas de trabalho. A complexidade é uma estimativa de natureza e alcance da correção.</li>
+      </ul>
+
+      <h2 id="d-refs"><span class="n">12</span>Referências</h2>
+      <ul class="refs">
+        <li>Nielsen, J. (1994). Enhancing the explanatory power of usability heuristics. <em>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '94)</em>, p. 152-158. <a href="https://doi.org/10.1145/191666.191729" target="_blank" rel="noopener">doi.org/10.1145/191666.191729</a></li>
+        <li>Nielsen Norman Group. 10 Usability Heuristics for User Interface Design. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">nngroup.com/articles/ten-usability-heuristics</a></li>
+        <li>Neusesser, T. e Sunwall, E. (2023). Error-Message Guidelines. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/error-message-guidelines/" target="_blank" rel="noopener">nngroup.com/articles/error-message-guidelines</a></li>
+        <li>Neusesser, T. e Sunwall, E. (2023). An Error Messages Scoring Rubric. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/error-messages-scoring-rubric/" target="_blank" rel="noopener">nngroup.com/articles/error-messages-scoring-rubric</a></li>
+        <li>Kaplan, K. (2021). Designing Empty States in Complex Applications: 3 Guidelines. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/empty-state-interface-design/" target="_blank" rel="noopener">nngroup.com/articles/empty-state-interface-design</a></li>
+        <li>Nielsen, J. (2018). Confirmation Dialogs Can Prevent User Errors (If Not Overused). Nielsen Norman Group. <a href="https://www.nngroup.com/articles/confirmation-dialog/" target="_blank" rel="noopener">nngroup.com/articles/confirmation-dialog</a></li>
+        <li>Kalbach, J. <em>Mapeamento de Experiências</em>, 3ª edição.</li>
+        <li>Roteiro de teste de usabilidade com usuários, de onde vem a escala de severidade.</li>
+      </ul>

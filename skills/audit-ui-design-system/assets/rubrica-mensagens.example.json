@@ -1,0 +1,16 @@
+[
+  {
+    "screen": "meta-edicao",
+    "state": "erro-validacao",
+    "profile": "colaborador",
+    "viewport": "1366x768",
+    "messageId": "m1",
+    "scores": {"E-V1": 4, "E-V2": 3, "E-V3": 4, "E-V4": null, "E-C1": 4, "E-C2": 3, "E-C3": 1.5, "E-C4": 2, "E-E1": null, "E-E2": 4, "E-E3": 1, "E-E4": 1},
+    "comments": {
+      "E-C3": "O texto Valor inválido não informa o intervalo aceito para o peso da meta.",
+      "E-C4": "Usa o termo inválido, que rotula a entrada em vez de dizer o que é esperado.",
+      "E-E3": "Não sugere valor nem oferece atalho para corrigir.",
+      "E-E4": "Não há ajuda contextual sobre a regra de peso."
+    }
+  }
+]

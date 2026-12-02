@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Sem design system informado: somente consistência entre telas e mensagens",
+  "sources": [
+    {"id": "sem-design-system", "location": "não informado", "revision": "unknown"}
+  ],
+  "catalogComplete": false,
+  "components": []
+}

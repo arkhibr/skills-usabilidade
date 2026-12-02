@@ -1,0 +1,66 @@
+{
+  "locale": "pt-BR",
+  "colorScheme": "light",
+  "viewports": [{"width": 1366, "height": 768}],
+  "maskSelectors": ["[data-private]"],
+  "loginURLPattern": "/login",
+  "profiles": [
+    {
+      "id": "gestor",
+      "storageState": "/trabalho/sessoes/gestor.json",
+      "login": {"url": "http://localhost:3000/login", "successURL": "/metas"}
+    },
+    {
+      "id": "colaborador",
+      "storageState": "/trabalho/sessoes/colaborador.json",
+      "login": {
+        "url": "http://localhost:3000/login",
+        "successURL": "/metas",
+        "steps": [
+          {"action": "fill", "selector": "#usuario", "valueFromEnv": "AVALIACAO_COLABORADOR_USUARIO"},
+          {"action": "fill", "selector": "#senha", "valueFromEnv": "AVALIACAO_COLABORADOR_SENHA"},
+          {"action": "click", "selector": "button[type=submit]"}
+        ]
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "metas-lista",
+      "module": "Metas",
+      "title": "Lista de metas",
+      "url": "http://localhost:3000/metas",
+      "readySelector": "main",
+      "profiles": ["gestor"],
+      "states": [
+        {"id": "inicial", "steps": []},
+        {
+          "id": "modal-exclusao",
+          "steps": [
+            {"action": "click", "selector": "#lista-metas tr:nth-of-type(1) .acao-excluir"},
+            {"action": "expectVisible", "selector": "[role=dialog]"},
+            {"action": "expectFocused", "selector": "[role=dialog] button", "title": "O foco não entra no diálogo de exclusão ao abrir"}
+          ]
+        }
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "id": "cadastrar-meta",
+      "module": "Metas",
+      "title": "Cadastrar meta",
+      "url": "http://localhost:3000/metas/nova",
+      "readySelector": "form#form-meta",
+      "profiles": ["colaborador"],
+      "allowWrites": true,
+      "steps": [
+        {"action": "waitFor", "selector": "form#form-meta", "capture": "formulario-vazio"},
+        {"action": "fill", "selector": "#titulo-meta", "value": "Meta de avaliação heurística"},
+        {"action": "waitFor", "selector": "#salvar-meta", "capture": "formulario-preenchido"},
+        {"action": "click", "selector": "#salvar-meta", "writes": true},
+        {"action": "waitFor", "selector": "main", "capture": "confirmacao"}
+      ]
+    }
+  ]
+}

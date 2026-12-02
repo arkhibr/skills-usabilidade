@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaliação heurística de usabilidade</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topo">
+  <h1>Avaliação heurística de usabilidade</h1>
+  <p class="saida">Resultados em <code id="pasta-saida">…</code></p>
+</header>
+
+<div role="tablist" class="abas" aria-label="Seções">
+  <button role="tab" id="aba-avaliacao" aria-controls="avaliacao" aria-selected="true">Avaliação</button>
+  <button role="tab" id="aba-metodologia" aria-controls="metodologia" aria-selected="false" tabindex="-1">Metodologia</button>
+</div>
+
+<div id="avaliacao" role="tabpanel" aria-labelledby="aba-avaliacao">
+<div class="grade">
+  <form id="form" class="parametros" autocomplete="off" novalidate>
+    <fieldset>
+      <legend>Identificação</legend>
+      <label class="campo">Nome da avaliação
+        <input type="text" id="nome" required placeholder="Piloto de Metas e Competências">
+      </label>
+      <label class="campo">Cliente ou produto
+        <input type="text" id="cliente" placeholder="Plataforma de gestão de desempenho">
+      </label>
+      <label class="campo">Objetivo
+        <span class="dica">O que a equipe quer decidir com o resultado.</span>
+        <textarea id="objetivo" rows="2" placeholder="Saber quais inconsistências dá para corrigir já e quais telas pedem teste com usuários."></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>O que avaliar</legend>
+      <div class="grupo" role="radiogroup" aria-label="Alvo">
+        <label class="opcao"><input type="radio" name="alvo" value="homologacao" checked> Aplicação em homologação</label>
+        <label class="opcao"><input type="radio" name="alvo" value="site-publico"> Site público</label>
+      </div>
+      <label class="campo">Endereço base
+        <input type="url" id="urlBase" required placeholder="https://homologacao.exemplo.com.br">
+      </label>
+      <div class="exploracao">
+        <label class="opcao"><input type="checkbox" id="explorar"> Explorar o site pela navegação</label>
+        <span class="dica">O app percorre menus, submenus e links a partir do endereço base e monta o mapa das telas. Telas do mesmo molde, como <code>/metas/12</code> e <code>/metas/13</code>, entram uma vez. Cada tela custa de 1 a 2 minutos.</span>
+        <div class="par">
+          <label class="campo">Profundidade
+            <span class="dica">Níveis de menu a seguir, de 1 a 6.</span>
+            <input type="number" id="profundidade" min="1" max="6" step="1" value="3" disabled>
+          </label>
+          <label class="campo">Máximo de telas
+            <span class="dica">Limite por execução, de 1 a 100.</span>
+            <input type="number" id="maxTelas" min="1" max="100" step="1" value="25" disabled>
+          </label>
+        </div>
+      </div>
+      <label class="campo">Telas
+        <span class="dica">Um caminho ou endereço por linha. Sem exploração e sem nenhum, avalia só a página inicial. Com exploração, entram como pontos de partida extras.</span>
+        <textarea id="telas" rows="4" placeholder="/metas&#10;/metas/nova&#10;/competencias"></textarea>
+      </label>
+      <label class="campo">Jornadas
+        <span class="dica">A tarefa como a pessoa usuária a faria, do início ao fim.</span>
+        <textarea id="jornadas" rows="3" placeholder="Cadastrar uma meta trimestral com dois indicadores e salvar."></textarea>
+      </label>
+      <div class="grupo" role="radiogroup" aria-label="Gravação de dados">
+        <label class="opcao"><input type="radio" name="gravacao" value="nao" checked> Não gravar dados</label>
+        <label class="opcao"><input type="radio" name="gravacao" value="sim"> Pode gravar, é ambiente de teste</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Acesso</legend>
+      <label class="campo">Perfis de teste
+        <span class="dica">Um nome curto por perfil, separados por vírgula. Vazio avalia sem login. Para cada perfil, o app abre um navegador e você entra do jeito normal, com usuário e senha, SSO ou segundo fator. Nenhuma senha passa pelo app.</span>
+        <input type="text" id="perfis" placeholder="gestor, colaborador">
+      </label>
+      <label class="campo">Endereço da página de login
+        <span class="dica">Onde o navegador abre para você entrar. Vazio usa o endereço base.</span>
+        <input type="url" id="loginUrl" placeholder="https://homologacao.exemplo.com.br/entrar">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Régua e código</legend>
+      <label class="campo">Design system
+        <span class="dica">Repositório, pacote, Storybook ou documentação. Vazio avalia heurísticas, mensagens e consistência entre telas.</span>
+        <input type="text" id="dsFonte" placeholder="https://ds.exemplo.com.br ou /pasta/do/design-system">
+      </label>
+      <div class="par">
+        <label class="campo">Versão ou commit
+          <input type="text" id="dsVersao" placeholder="1.9.0">
+        </label>
+        <label class="campo">Regras semânticas escritas
+          <select id="dsRegras"><option value="nao">Ainda não</option><option value="parcial">Em parte</option><option value="sim">Sim</option></select>
+        </label>
+      </div>
+      <div class="grupo" role="group" aria-label="Tecnologias do código">
+        <label class="opcao"><input type="checkbox" name="tec" value="ASPX"> ASPX</label>
+        <label class="opcao"><input type="checkbox" name="tec" value="Angular"> Angular</label>
+        <label class="opcao"><input type="checkbox" name="tec" value="React"> React</label>
+        <label class="opcao"><input type="checkbox" name="tec" value="CSS/SCSS"> CSS ou SCSS</label>
+      </div>
+      <label class="campo">Repositório
+        <span class="dica">Azure DevOps (token de leitura em AZDO_TOKEN) ou caminho absoluto de um repositório Git local. Sem repositório, nenhum achado chega a "Correções rápidas".</span>
+        <input type="text" id="repositorio" placeholder="https://dev.azure.com/organizacao/projeto/_git/portal">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Execução</legend>
+      <div class="grupo" role="group" aria-label="Tamanhos de tela">
+        <label class="opcao"><input type="checkbox" name="vp" value="1366x768" checked> 1366 × 768</label>
+        <label class="opcao"><input type="checkbox" name="vp" value="1440x900"> 1440 × 900</label>
+        <label class="opcao"><input type="checkbox" name="vp" value="390x844"> 390 × 844, celular</label>
+      </div>
+      <label class="campo">Pasta do perfil do cliente
+        <span class="dica">Pasta com perfil.json. Opcional.</span>
+        <input type="text" id="perfilCliente" placeholder="perfil-do-cliente">
+      </label>
+      <label class="campo">Observações
+        <span class="dica">Telas com mais reclamações, componentes em transição, limites.</span>
+        <textarea id="observacoes" rows="2"></textarea>
+      </label>
+    </fieldset>
+
+    <div class="acoes">
+      <button type="submit" id="executar" class="primario">Executar avaliação</button>
+      <p id="erros" class="erros" role="alert" hidden></p>
+    </div>
+  </form>
+
+  <aside class="andamento" aria-label="Andamento">
+    <section>
+      <h2>Andamento</h2>
+      <p id="situacao" class="situacao">Nenhuma execução em andamento.</p>
+      <p id="aviso-login" class="aviso" role="status" hidden></p>
+      <ol id="etapas" class="etapas"></ol>
+      <div class="acoes-run">
+        <button type="button" id="cancelar" class="secundario" hidden>Cancelar execução</button>
+      </div>
+      <div id="resultado" class="resultado" hidden>
+        <p>Relatório pronto. Abra este arquivo no navegador:</p>
+        <div class="caminho"><input type="text" id="caminho" readonly aria-label="Caminho do relatório"><button type="button" id="copiar" class="secundario">Copiar caminho</button></div>
+      </div>
+      <details id="log-detalhe" open>
+        <summary>Registro da execução</summary>
+        <pre id="log" class="log" tabindex="0" aria-live="off"></pre>
+      </details>
+    </section>
+
+    <section>
+      <h2>Avaliações anteriores</h2>
+      <p id="sem-historico" class="situacao" hidden>Nenhuma avaliação executada nesta pasta.</p>
+      <ul id="historico" class="historico"></ul>
+    </section>
+  </aside>
+</div>
+</div>
+
+<section id="metodologia" role="tabpanel" aria-labelledby="aba-metodologia" class="metodologia" hidden>
+<!--METODOLOGIA-->
+</section>
+<script src="/app.js"></script>
+</body>
+</html>

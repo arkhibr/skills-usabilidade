@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Design System de exemplo — substituir pelas fontes nativas",
+  "sources": [
+    {"id": "native-docs", "location": "./design-system/", "revision": "unknown"}
+  ],
+  "catalogComplete": false,
+  "identityAttribute": "data-ds-component",
+  "components": [
+    {
+      "id": "Button",
+      "name": "Botão",
+      "reference": {"source": "native-docs", "pointer": "Button — API pública"},
+      "imports": [{"module": "@empresa/design-system", "export": "Button"}],
+      "selector": "[data-ds-component=\"Button\"]",
+      "props": {
+        "variant": {"allowed": ["primary", "secondary"], "reference": {"source": "native-docs", "pointer": "Button/variant"}}
+      },
+      "contracts": [
+        {
+          "id": "variant",
+          "type": "attribute",
+          "property": "data-variant",
+          "expected": ["primary", "secondary"],
+          "title": "Variante do botão fora do catálogo",
+          "reference": {"source": "native-docs", "pointer": "Button/variant"}
+        }
+      ]
+    }
+  ],
+  "sourceExemptions": ["App", "Router", "Provider"]
+}
